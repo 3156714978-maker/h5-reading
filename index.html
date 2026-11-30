@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#F7F5F0">
+<meta name="description" content="短视频时代大学生深度阅读现状的数据观察：90 分钟的滑动与 25 分钟的静读。">
+<meta name="author" content="张鲁钰、胡洢">
+<title>浅读慎行，深读渐远 · 短视频时代大学生深度阅读现状的数据观察</title>
+<style>
+/* ============ tokens ============ */
+:root{
+  --paper:#F7F5F0;
+  --paper-2:#F1EEE6;
+  --paper-3:#E9E4D9;
+  --ink:#221F1B;
+  --ink-2:#4B463E;
+  --ink-3:#857E70;
+  --line:#DBD5C7;
+  --line-2:#E7E2D6;
+  --blue:#7A93A9;
+  --blue-2:#B9C9D4;
+  --blue-3:#E1E8EC;
+  --brown:#A17A50;
+  --brown-2:#D8C3A5;
+  --brown-3:#EFE6D7;
+  --sage:#839A86;
+  --sage-2:#CBd6c7;
+  --clay:#BC7A57;
+  --clay-2:#EBD5C6;
+  --serif:"Source Han Serif SC","Noto Serif SC","Songti SC",Songti,STSong,SimSun,Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",Arial,sans-serif;
+  --ease:cubic-bezier(.22,.72,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;scroll-behavior:auto}
+body{
+  margin:0;background:#DFDBD2;color:var(--ink);
+  font-family:var(--sans);line-height:1.9;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overscroll-behavior-y:none;
+}
+body.is-locked{overflow:hidden;height:100dvh}
+#app{
+  position:relative;max-width:520px;margin:0 auto;background:var(--paper);
+  min-height:100dvh;overflow-x:clip;
+  box-shadow:0 0 80px rgba(60,50,35,.10);
+}
+@media (max-width:560px){#app{box-shadow:none}}
+img,svg{display:block;max-width:100%}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+
+/* ============ type ============ */
+p{margin:0 0 17px;font-size:16px;line-height:1.95;color:var(--ink-2);letter-spacing:.005em}
+h1,h2,h3{margin:0;font-family:var(--serif);font-weight:700;color:var(--ink)}
+.hl{
+  background-image:linear-gradient(transparent 60%,rgba(188,122,87,.20) 60%);
+  background-repeat:no-repeat;
+}
+.num-t{font-family:var(--serif);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+
+/* ============ progress ============ */
+#bar{
+  position:fixed;top:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:520px;height:2px;z-index:70;
+  background:transparent;pointer-events:none;
+}
+#bar i{
+  display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:0 50%;
+  background:linear-gradient(90deg,var(--brown-2),var(--clay));
+  transition:transform .12s linear;
+}
+
+/* ============ cover ============ */
+.cover{
+  position:relative;width:100%;height:100dvh;height:100svh;min-height:560px;
+  background:var(--paper);display:flex;flex-direction:column;
+  overflow:hidden;
+}
+.cover-art{
+  position:relative;flex:1 1 auto;min-height:0;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  transform:translate3d(0,var(--py,0px),0);
+}
+.cover-art svg{
+  width:auto;height:auto;max-width:100%;max-height:100%;display:block;
+}
+.cover-txt{
+  position:relative;flex:0 0 auto;padding:0 28px calc(34px + env(safe-area-inset-bottom));
+  transform:translate3d(0,var(--py,0px),0);
+}
+.eyebrow{
+  display:flex;align-items:center;gap:10px;
+  font-size:11px;letter-spacing:.2em;color:var(--ink-3);
+}
+.eyebrow::after{content:"";flex:1;height:1px;background:var(--line)}
+.eyebrow b{font-weight:600;color:var(--clay);letter-spacing:.16em}
+.cover h1{
+  font-size:clamp(34px,9.6vw,44px);line-height:1.28;letter-spacing:.03em;
+  margin:14px 0 12px;font-weight:700;
+}
+.cover h1 span{display:block}
+.cover .sub{
+  font-family:var(--serif);font-size:15px;line-height:1.85;color:var(--ink-2);
+  letter-spacing:.02em;margin:0 0 16px;
+}
+.cover .meta{
+  font-size:11.5px;color:var(--ink-3);letter-spacing:.04em;line-height:1.8;
+  padding-top:14px;border-top:1px solid var(--line);
+}
+.hint{
+  margin-top:20px;display:flex;align-items:center;gap:9px;
+  font-size:12px;letter-spacing:.14em;color:var(--ink-3);
+}
+.hint svg{width:13px;height:20px;flex:0 0 auto}
+@media (prefers-reduced-motion:no-preference){
+  .hint svg{animation:nudge 2.4s var(--ease) infinite}
+  @keyframes nudge{0%,100%{transform:translateY(0);opacity:.55}45%{transform:translateY(-6px);opacity:1}}
+}
+
+/* ============ section chrome ============ */
+.sec{position:relative;padding:66px 26px 54px}
+.sec.last{padding-bottom:0}
+.sec-k{
+  font-family:var(--serif);font-size:12px;letter-spacing:.18em;color:var(--clay);
+  margin-bottom:10px;display:flex;align-items:baseline;gap:10px;
+}
+.sec-k em{font-style:normal;color:var(--ink-3);font-size:11px;letter-spacing:.1em}
+.sec h2{font-size:25px;line-height:1.5;letter-spacing:.02em;margin-bottom:18px}
+.sec h3{font-size:17px;line-height:1.7;margin:30px 0 10px;letter-spacing:.02em}
+.lead{font-family:var(--serif);font-size:17.5px;line-height:2;color:var(--ink);margin-bottom:22px}
+.rule{height:1px;background:var(--line);margin:34px 0}
+.rule.short{width:34px;background:var(--clay);height:2px;margin:0 0 20px}
+
+/* ============ figures ============ */
+.fig{margin:30px -10px 26px}
+.fig svg{width:100%;height:auto;overflow:visible}
+.cap{
+  margin:12px 10px 0;font-size:11.5px;line-height:1.75;color:var(--ink-3);
+  padding-left:10px;border-left:2px solid var(--line);
+}
+.cap b{font-weight:600;color:var(--ink-2)}
+
+/* ============ waffle ============ */
+.waf{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:0 10px}
+.waf i{
+  display:block;aspect-ratio:1/1;border-radius:1.5px;background:var(--line-2);
+  transform:scale(.2);opacity:0;
+  transition:transform .5s var(--ease),opacity .4s ease,background .3s;
+}
+.fig.in .waf i{transform:scale(1);opacity:1}
+.waf i.b{background:var(--brown-2)}
+.waf i.l{background:var(--blue)}
+.waf i.s{background:var(--sage-2)}
+.waf i.n{background:var(--line)}
+.legend{display:grid;gap:9px;margin:18px 10px 0}
+.legend div{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--ink-2);line-height:1.5}
+.legend em{font-style:normal;width:9px;height:9px;border-radius:2px;flex:0 0 auto}
+.legend b{margin-left:auto;font-family:var(--serif);font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* ============ stream chart ============ */
+.stream text{font-family:var(--sans);fill:var(--ink-3);font-size:10px;letter-spacing:.06em}
+.stream .lab{font-family:var(--serif);font-size:12px;fill:var(--ink);font-weight:700}
+.stream .val{font-family:var(--serif);font-size:15px;fill:var(--ink);font-weight:700}
+
+/* ============ scrub ============ */
+.scrub{margin:26px 0 8px}
+.scrub-head{display:flex;align-items:flex-end;gap:12px;margin:0 2px 4px}
+.scrub-big{
+  font-family:var(--serif);font-size:56px;line-height:1;font-weight:700;color:var(--ink);
+  font-variant-numeric:tabular-nums;letter-spacing:-.02em;
+}
+.scrub-big span{font-size:22px;font-weight:400;color:var(--ink-3);margin-left:2px}
+.scrub-side{flex:1;padding-bottom:6px}
+.scrub-side p{font-size:12.5px;line-height:1.6;color:var(--ink-3);margin:0}
+.track-wrap{position:relative;padding:18px 2px 0}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;margin:0;display:block;
+}
+input[type=range]::-webkit-slider-runnable-track{
+  height:4px;border-radius:2px;background:var(--line);
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:26px;height:26px;border-radius:50%;
+  background:var(--paper);border:2px solid var(--clay);margin-top:-11px;
+  box-shadow:0 2px 10px rgba(188,122,87,.28);
+}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--line)}
+input[type=range]::-moz-range-thumb{
+  width:24px;height:24px;border-radius:50%;background:var(--paper);
+  border:2px solid var(--clay);box-shadow:0 2px 10px rgba(188,122,87,.28)
+}
+.ticks{display:flex;justify-content:space-between;margin-top:-6px;padding:0 2px}
+.ticks span{
+  font-size:11px;color:var(--ink-3);letter-spacing:.02em;transition:color .3s,font-weight .3s;
+  font-variant-numeric:tabular-nums;flex:1;text-align:center;
+}
+.ticks span:first-child{text-align:left}
+.ticks span:last-child{text-align:right}
+.ticks span.on{color:var(--clay);font-weight:600}
+.trend{margin:22px 0 0}
+.trend svg{width:100%;height:auto}
+.drag-note{
+  display:flex;align-items:center;gap:7px;margin:14px 0 0;
+  font-size:11.5px;color:var(--ink-3);letter-spacing:.06em;
+}
+.drag-note i{
+  display:inline-block;width:26px;height:1px;background:var(--ink-3);position:relative;flex:0 0 auto;
+}
+.drag-note i::before,.drag-note i::after{
+  content:"";position:absolute;top:-3px;width:6px;height:6px;border-top:1px solid var(--ink-3);
+}
+.drag-note i::before{left:0;transform:rotate(-45deg)}
+.drag-note i::after{right:0;transform:rotate(45deg)}
+
+/* ============ stat strip ============ */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);margin:26px 0}
+.stats div{background:var(--paper);padding:18px 14px}
+.stats b{display:block;font-family:var(--serif);font-size:27px;line-height:1.1;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.stats b i{font-style:normal;font-size:13px;color:var(--ink-3);font-weight:400;margin-left:1px}
+.stats span{display:block;font-size:11.5px;color:var(--ink-3);margin-top:7px;line-height:1.55}
+
+/* ============ scene ============ */
+.scene-wrap{margin:26px -12px 0;position:relative}
+.scene-wrap svg{width:100%;height:auto;touch-action:manipulation}
+.spot{cursor:pointer}
+.spot .dot{
+  fill:var(--paper);stroke:var(--clay);stroke-width:1.4;
+  transition:fill .3s,stroke-width .3s;
+}
+.spot .ring{
+  fill:none;stroke:var(--clay);stroke-width:1;opacity:0;
+}
+.spot .idx{
+  font-family:var(--serif);font-size:9px;fill:var(--clay);font-weight:700;
+  text-anchor:middle;dominant-baseline:central;pointer-events:none;
+}
+.spot.found .dot{fill:var(--clay);stroke:var(--clay)}
+.spot.found .idx{fill:var(--paper)}
+@media (prefers-reduced-motion:no-preference){
+  .spot:not(.found) .ring{animation:ripple 3.4s ease-out infinite}
+  @keyframes ripple{0%{opacity:.5;transform:scale(.9)}70%{opacity:0;transform:scale(2.1)}100%{opacity:0}}
+}
+.scene-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin:14px 12px 0;font-size:11.5px;color:var(--ink-3);letter-spacing:.04em;
+}
+.scene-bar b{font-weight:600;color:var(--clay);font-variant-numeric:tabular-nums}
+.scene-dots{display:flex;gap:5px}
+.scene-dots i{width:16px;height:2px;background:var(--line);transition:background .35s}
+.scene-dots i.on{background:var(--clay)}
+.scene-done{
+  margin:18px 12px 0;padding:16px 18px;background:var(--paper-2);
+  border-left:2px solid var(--clay);
+  font-family:var(--serif);font-size:14.5px;line-height:1.95;color:var(--ink);
+  opacity:0;transform:translateY(8px);transition:.7s var(--ease);
+}
+.scene-done.on{opacity:1;transform:none}
+
+/* ============ timeline ============ */
+.tl-panel{position:relative;margin:22px 0 0;aspect-ratio:340/196;background:var(--paper-2)}
+.tl-shot{
+  position:absolute;inset:0;opacity:0;transform:translateY(10px);
+  transition:opacity .6s var(--ease),transform .6s var(--ease);pointer-events:none;
+}
+.tl-shot.on{opacity:1;transform:none}
+.tl-shot svg{width:100%;height:100%;border-radius:2px}
+.tl-txt{margin-top:16px;min-height:118px;position:relative}
+.tl-d{font-family:var(--serif);font-size:12px;letter-spacing:.14em;color:var(--clay);margin-bottom:6px}
+.tl-h{font-family:var(--serif);font-size:17.5px;line-height:1.6;font-weight:700;margin:0 0 8px}
+.tl-p{font-size:14px;line-height:1.85;color:var(--ink-2);margin:0}
+.tl-rail{
+  display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;
+  margin:22px -26px 0;padding:0 calc(50% - 46px);
+  scrollbar-width:none;-ms-overflow-style:none;
+  -webkit-overflow-scrolling:touch;
+}
+.tl-rail::-webkit-scrollbar{display:none}
+.tl-node{
+  flex:0 0 92px;scroll-snap-align:center;position:relative;
+  padding:22px 0 16px;text-align:center;
+  color:var(--ink-3);transition:color .4s;
+}
+.tl-node::before{
+  content:"";position:absolute;top:6px;left:50%;width:7px;height:7px;margin-left:-3.5px;
+  border-radius:50%;background:var(--line);transition:.4s var(--ease);
+}
+.tl-node::after{
+  content:"";position:absolute;top:9px;left:calc(50% + 8px);width:calc(100% - 16px);height:1px;
+  background:var(--line);
+}
+.tl-node:last-child::after{display:none}
+.tl-node.on{color:var(--ink)}
+.tl-node.on::before{background:var(--clay);transform:scale(1.5)}
+.tl-node em{display:block;font-style:normal;font-size:11.5px;letter-spacing:.04em;line-height:1.4}
+.tl-node.on em{font-weight:600;color:var(--clay)}
+.tl-node span{display:block;font-size:10.5px;margin-top:4px;line-height:1.4;opacity:.72}
+
+/* ============ compare ============ */
+.cmp{
+  position:relative;margin:28px -10px 0;aspect-ratio:4/4.6;overflow:hidden;
+  border-radius:2px;user-select:none;touch-action:pan-y;
+  background:var(--paper-2);
+}
+.cmp .lay-a,.cmp .lay-b{position:absolute;inset:0}
+.cmp .lay-a svg,.cmp .lay-b svg{width:100%;height:100%}
+.cmp .lay-b{clip-path:inset(0 0 0 var(--p,50%))}
+.cmp-handle{
+  position:absolute;top:0;bottom:0;left:var(--p,50%);width:0;z-index:3;
+  border-left:1px solid rgba(247,245,240,.95);
+  box-shadow:0 0 0 .5px rgba(34,31,27,.18);
+}
+.cmp-knob{
+  position:absolute;top:50%;left:0;transform:translate(-50%,-50%);
+  width:44px;height:44px;border-radius:50%;background:var(--paper);
+  display:flex;align-items:center;justify-content:center;gap:3px;
+  box-shadow:0 3px 16px rgba(34,31,27,.24);
+}
+.cmp-knob svg{width:16px;height:16px}
+.cmp-tag{
+  position:absolute;bottom:12px;font-size:10.5px;letter-spacing:.1em;
+  padding:4px 9px;color:var(--ink);background:rgba(247,245,240,.86);
+  backdrop-filter:blur(3px);border-radius:1px;
+}
+.cmp-tag.l{left:12px}
+.cmp-tag.r{right:12px}
+
+/* ============ quiz ============ */
+.quiz{
+  margin:34px 0 0;padding:22px 20px;background:var(--paper-2);
+  border-radius:2px;position:relative;
+}
+.quiz::before{
+  content:"小问";position:absolute;top:-9px;left:20px;background:var(--paper);
+  padding:0 8px;font-size:10.5px;letter-spacing:.16em;color:var(--clay);
+}
+.quiz-q{font-family:var(--serif);font-size:16px;line-height:1.75;color:var(--ink);margin:0 0 14px;font-weight:700}
+.opts{display:grid;gap:8px}
+.opt{
+  text-align:left;padding:11px 14px;border:1px solid var(--line);background:var(--paper);
+  font-size:13.5px;line-height:1.6;color:var(--ink-2);border-radius:2px;
+  transition:.35s var(--ease);
+}
+.opt:active{transform:scale(.99)}
+.opt.on{border-color:var(--clay);background:var(--clay-2);color:var(--ink);font-weight:600}
+.quiz-a{
+  margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);
+  font-size:13.5px;line-height:1.85;color:var(--ink-2);
+  display:none;
+}
+.quiz-a.on{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.quiz-a b{color:var(--clay);font-weight:600}
+.quiz-hint{margin-top:12px;font-size:11px;color:var(--ink-3);letter-spacing:.04em}
+
+/* ============ flow / rose ============ */
+.rose{margin:28px -10px 0}
+.rose svg{width:100%;height:auto;overflow:visible}
+.rose .rl{font-family:var(--sans);font-size:10px;fill:var(--ink-3);letter-spacing:.02em}
+.rose .rv{font-family:var(--serif);font-size:13px;fill:var(--ink);font-weight:700}
+.rose .rc{font-family:var(--sans);font-size:9.5px;fill:var(--ink-3);letter-spacing:.1em}
+
+/* ============ sheet ============ */
+.mask{
+  position:fixed;inset:0;background:rgba(34,31,27,.34);z-index:80;
+  opacity:0;pointer-events:none;transition:opacity .45s ease;
+  backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);
+}
+.mask.on{opacity:1;pointer-events:auto}
+.sheet{
+  position:fixed;left:50%;bottom:0;transform:translate(-50%,102%);
+  width:100%;max-width:520px;z-index:81;background:var(--paper);
+  padding:0 24px calc(28px + env(safe-area-inset-bottom));
+  max-height:76dvh;overflow-y:auto;overscroll-behavior:contain;
+  transition:transform .55s var(--ease);
+  box-shadow:0 -10px 40px rgba(34,31,27,.16);
+}
+.sheet.on{transform:translate(-50%,0)}
+.sheet-grab{width:38px;height:3px;border-radius:2px;background:var(--line);margin:12px auto 0}
+.sheet-k{
+  display:flex;align-items:center;gap:8px;margin:18px 0 6px;
+  font-size:10.5px;letter-spacing:.16em;color:var(--clay);
+}
+.sheet-k i{width:14px;height:1px;background:var(--clay);display:block}
+.sheet h4{
+  font-family:var(--serif);font-size:19px;line-height:1.6;font-weight:700;
+  margin:0 0 12px;color:var(--ink);
+}
+.sheet p{font-size:14.5px;line-height:1.95;margin:0 0 12px}
+.sheet .q{
+  font-family:var(--serif);font-size:16px;line-height:1.9;color:var(--ink);
+  padding-left:14px;border-left:2px solid var(--brown-2);margin:14px 0;
+}
+.sheet .note{
+  font-size:11px;color:var(--ink-3);line-height:1.7;margin-top:16px;
+  padding-top:12px;border-top:1px solid var(--line-2);
+}
+.sheet-time{
+  display:inline-flex;align-items:center;gap:6px;font-family:var(--serif);
+  font-size:12px;color:var(--clay);letter-spacing:.08em;margin-bottom:10px;
+}
+
+/* ============ share / toast ============ */
+.share{
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  width:100%;padding:15px;margin:30px 0 0;
+  background:var(--ink);color:var(--paper);border-radius:2px;
+  font-size:14px;letter-spacing:.1em;
+  transition:.35s var(--ease);
+}
+.share:active{transform:scale(.985);opacity:.9}
+.share svg{width:15px;height:15px}
+.share.alt{background:transparent;color:var(--ink-2);border:1px solid var(--line);font-size:13px}
+.toast{
+  position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
+  background:rgba(34,31,27,.92);color:var(--paper);font-size:12.5px;letter-spacing:.06em;
+  padding:9px 16px;border-radius:2px;z-index:95;opacity:0;pointer-events:none;
+  transition:.4s var(--ease);white-space:nowrap;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ============ ending ============ */
+.end{
+  padding:70px 26px calc(50px + env(safe-area-inset-bottom));
+  background:var(--paper);
+}
+.end-line{
+  font-family:var(--serif);font-size:clamp(24px,7vw,30px);line-height:1.7;
+  font-weight:700;letter-spacing:.04em;color:var(--ink);margin:0 0 26px;
+}
+.end-line em{font-style:normal;color:var(--clay)}
+.end p{font-size:14.5px}
+.srcs{margin:34px 0 0;border-top:1px solid var(--line);padding-top:20px}
+.srcs h5{
+  font-size:11px;letter-spacing:.18em;color:var(--ink-3);font-weight:600;
+  margin:0 0 14px;font-family:var(--sans);
+}
+.srcs ol{margin:0;padding:0;list-style:none;counter-reset:s}
+.srcs li{
+  counter-increment:s;position:relative;padding-left:24px;margin-bottom:13px;
+  font-size:12px;line-height:1.8;color:var(--ink-2);
+}
+.srcs li::before{
+  content:counter(s,decimal-leading-zero);position:absolute;left:0;top:1px;
+  font-family:var(--serif);font-size:10.5px;color:var(--clay);letter-spacing:.04em;
+}
+.srcs a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line);word-break:break-all}
+.srcs a:active{color:var(--clay)}
+.disc{
+  margin-top:22px;padding:15px 16px;background:var(--paper-2);
+  font-size:11.5px;line-height:1.85;color:var(--ink-3);
+}
+.disc b{color:var(--ink-2);font-weight:600}
+.sign{
+  margin-top:30px;padding-top:18px;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;
+  font-size:10.5px;color:var(--ink-3);letter-spacing:.06em;line-height:1.7;
+}
+.sign b{display:block;font-family:var(--serif);font-size:12.5px;color:var(--ink-2);letter-spacing:.02em}
+
+/* ============ motion ============ */
+.rise{opacity:0;transform:translate3d(0,20px,0);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rise.in{opacity:1;transform:none}
+[data-px]{will-change:transform}
+@media (prefers-reduced-motion:reduce){
+  .rise{opacity:1;transform:none;transition:none}
+  .waf i{opacity:1;transform:none}
+  .cover{transition:opacity .3s}
+  *{animation-duration:.001s!important}
+}
+</style>
+</head>
+<body>
+<div id="app">
+<style>
+/* ---- supplementary components ---- */
+.fig.rel{position:relative}
+.mk{
+  position:absolute;width:30px;height:30px;transform:translate(-50%,-50%);z-index:4;
+  display:flex;align-items:center;justify-content:center;border-radius:50%;
+  background:var(--paper);border:1px solid var(--brown-2);color:var(--clay);
+  font-size:11px;font-family:var(--serif);line-height:1;
+  box-shadow:0 2px 12px rgba(34,31,27,.10);
+  transition:.3s var(--ease);
+}
+.mk:active{transform:translate(-50%,-50%) scale(.92)}
+.mk span{
+  position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);
+  font-size:9.5px;letter-spacing:.1em;color:var(--ink-3);white-space:nowrap;
+  font-family:var(--sans);font-weight:400;
+}
+.mk.up span{top:auto;bottom:calc(100% + 6px)}
+.mk.seen{border-color:var(--clay);background:var(--clay-2);color:var(--ink)}
+.mk.seen span{color:var(--clay)}
+@media (prefers-reduced-motion:no-preference){
+  .mk::after{
+    content:"";position:absolute;inset:-5px;border-radius:50%;
+    border:1px solid var(--brown-2);animation:ripple 3.8s ease-out infinite;
+  }
+}
+.spot .ring,.spot .dot{transform-box:fill-box;transform-origin:center}
+.bars{display:grid;gap:15px;margin:22px 10px 0}
+.bars .r{display:grid;grid-template-columns:72px 1fr 46px;align-items:center;gap:11px;font-size:12px;color:var(--ink-2)}
+.bars .r>span:first-child{white-space:nowrap;font-size:11.5px}
+.bars .t{height:7px;background:var(--line-2);position:relative;border-radius:1px;overflow:hidden}
+.bars .t i{position:absolute;inset:0 auto 0 0;width:0;background:var(--blue);transition:width 1.1s var(--ease) .15s}
+.bars .v{text-align:right;font-family:var(--serif);font-size:13px;color:var(--ink);font-variant-numeric:tabular-nums}
+.fig.in .bars .t i,.bars.in .t i{width:var(--w)}
+.mark-gap{margin-top:-6px}
+.tl-hint{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  font-size:11px;color:var(--ink-3);letter-spacing:.1em;margin-top:16px;
+}
+.pin{width:4px;height:4px;border-radius:50%;background:var(--line)}
+.pin.on{background:var(--clay)}
+</style>
+
+<div id="bar"><i></i></div>
+
+<!-- ================= COVER ================= -->
+<header class="cover" id="cover">
+  <div class="cover-art" data-px="0.18">
+    <svg viewBox="0 0 360 400" width="360" height="400" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <defs>
+        <pattern id="g1" width="26" height="26" patternUnits="userSpaceOnUse">
+          <path d="M26 0H0V26" fill="none" stroke="#DBD5C7" stroke-width=".5" opacity=".7"/>
+        </pattern>
+        <linearGradient id="fadeB" x1="0" y1="0" x2="0" y2="1">
+          <stop offset=".55" stop-color="#F7F5F0" stop-opacity="0"/>
+          <stop offset="1" stop-color="#F7F5F0"/>
+        </linearGradient>
+      </defs>
+      <rect width="360" height="400" fill="url(#g1)"/>
+      <circle cx="242" cy="132" r="104" fill="#E1E8EC" opacity=".72"/>
+      <circle cx="86" cy="78" r="52" fill="#EFE6D7" opacity=".9"/>
+
+      <!-- feed strip -->
+      <g>
+        <rect x="246" y="56" width="70" height="238" rx="11" fill="#F7F5F0" stroke="#C9C2B2" stroke-width="1"/>
+        <g fill="#E1E8EC">
+          <rect x="254" y="66" width="54" height="30" rx="4"/>
+          <rect x="254" y="102" width="54" height="30" rx="4"/>
+          <rect x="254" y="174" width="54" height="30" rx="4"/>
+          <rect x="254" y="210" width="54" height="30" rx="4"/>
+        </g>
+        <rect x="254" y="138" width="54" height="30" rx="4" fill="#B9C9D4"/>
+        <circle cx="281" cy="284" r="3" fill="#C9C2B2"/>
+      </g>
+
+      <!-- open book -->
+      <g>
+        <path d="M46 286 L46 232 Q93 220 137 232 L137 286 Q93 274 46 286 Z" fill="#F7F5F0" stroke="#B7AE9C" stroke-width="1.1"/>
+        <path d="M137 232 Q181 220 228 232 L228 286 Q181 274 137 286 Z" fill="#FBF9F5" stroke="#B7AE9C" stroke-width="1.1"/>
+        <path d="M137 232 L137 286" stroke="#B7AE9C" stroke-width="1"/>
+        <g stroke="#D5CEBE" stroke-width="1" stroke-linecap="round">
+          <path d="M58 246 H124"/><path d="M58 256 H124"/><path d="M58 266 H108"/>
+          <path d="M150 246 H216"/><path d="M150 256 H216"/><path d="M150 266 H198"/>
+        </g>
+        <path d="M137 232 L137 214" stroke="#BC7A57" stroke-width="1.4"/>
+        <circle cx="137" cy="212" r="2.6" fill="#BC7A57"/>
+      </g>
+
+      <!-- broken reading trace -->
+      <g stroke="#A17A50" stroke-width="1.1" stroke-linecap="round" opacity=".75">
+        <path d="M40 320 H120"/>
+        <path d="M132 320 H168" stroke-dasharray="2 5"/>
+        <path d="M180 320 H214" stroke-dasharray="2 5" opacity=".45"/>
+      </g>
+      <circle cx="40" cy="320" r="2.4" fill="#A17A50"/>
+      <text x="228" y="323" font-size="9" fill="#857E70" font-family="sans-serif" letter-spacing="1">读到一半</text>
+
+      <rect y="330" width="360" height="70" fill="url(#fadeB)"/>
+    </svg>
+  </div>
+
+  <div class="cover-txt">
+    <div class="eyebrow"><b>数据新闻</b> 青年阅读观察</div>
+    <h1 data-px="-0.06"><span>浅读慎行</span><span>深读渐远</span></h1>
+    <p class="sub">短视频时代大学生深度阅读现状的数据观察</p>
+    <div class="meta">
+      数据来源：中青校媒 · 中国青年网校园通讯社 · 《中国国民心理健康发展报告》分人群短视频调研
+    </div>
+    <div class="hint" id="enterHint">
+      <span>上滑开启</span>
+      <svg viewBox="0 0 13 20" fill="none" aria-hidden="true">
+        <path d="M6.5 1v16M1.4 11.9 6.5 18l5.1-6.1" stroke="#857E70" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= 01 导语 ================= -->
+<section class="sec" id="s1">
+  <div class="sec-k"><span>01</span><em>开篇</em></div>
+  <h2>一天里，两股时间流</h2>
+  <p class="lead">90 分钟的滑动，25 分钟的静读。同一块屏幕，同一双眼睛。</p>
+  <p>短视频已经成为大学生获取信息的常规入口，浅阅读在扩张，深度阅读的空间在持续收缩。这未必是一个关于“自制力”的问题，它更像一个时间分配问题：一天里能留给一段完整文字的时间，正在被切碎。</p>
+
+  <div class="fig rel" data-px="0.05">
+    <svg class="stream" viewBox="0 -20 340 280" preserveAspectRatio="xMidYMid meet" aria-label="短视频与深度阅读的日均时长对比示意">
+      <defs>
+        <linearGradient id="dimB" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#7A93A9" stop-opacity=".55"/>
+          <stop offset="1" stop-color="#7A93A9" stop-opacity=".18"/>
+        </linearGradient>
+      </defs>
+
+      <!-- A : short video -->
+      <text x="44" y="58" class="lab">短视频</text>
+      <text x="44" y="74" class="val">日均 90 分钟</text>
+      <path d="M44 100 q15 -7 30 0 q15 7 30 0 q15 -7 30 0 q15 7 30 0 q15 -7 30 0 q15 7 30 0 q15 -7 30 0 q15 7 30 0 q6 -3 12 0"
+            fill="none" stroke="url(#dimB)" stroke-width="13" stroke-linecap="round"/>
+      <path d="M44 100 q15 -7 30 0 q15 7 30 0 q15 -7 30 0 q15 7 30 0 q15 -7 30 0 q15 7 30 0 q15 -7 30 0 q15 7 30 0 q6 -3 12 0"
+            fill="none" stroke="#6F8AA3" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+      <g fill="#6F8AA3" opacity=".55">
+        <circle cx="60" cy="97" r="1.6"/><circle cx="92" cy="103" r="1.6"/><circle cx="124" cy="97" r="1.6"/>
+        <circle cx="156" cy="103" r="1.6"/><circle cx="188" cy="97" r="1.6"/><circle cx="220" cy="103" r="1.6"/>
+        <circle cx="252" cy="97" r="1.6"/><circle cx="284" cy="103" r="1.6"/>
+      </g>
+
+      <!-- B : deep reading -->
+      <text x="44" y="136" class="lab">深度阅读</text>
+      <path d="M44 156 q18 -5 35 0 q17 5 35 0" fill="none" stroke="#A17A50" stroke-width="2.4" stroke-linecap="round"/>
+      <g fill="#A17A50" opacity=".7">
+        <circle cx="62" cy="154" r="1.7"/><circle cx="96" cy="157" r="1.7"/>
+      </g>
+      <g stroke="#A17A50" stroke-width="2" stroke-linecap="round" opacity=".5">
+        <path d="M126 156 h9" stroke-dasharray="1 5"/>
+        <path d="M144 156 h7" stroke-dasharray="1 5" opacity=".6"/>
+        <path d="M160 156 h5" stroke-dasharray="1 5" opacity=".35"/>
+      </g>
+      <path d="M114 162 v18" stroke="#A17A50" stroke-width="1" stroke-dasharray="2 3" opacity=".8"/>
+      <text x="114" y="196" text-anchor="middle" class="lab" style="fill:#A17A50">25 分钟</text>
+
+      <!-- axis -->
+      <g stroke="#DBD5C7" stroke-width="1">
+        <path d="M44 180 H296"/>
+        <path d="M44 176 v6"/><path d="M128 177 v5"/><path d="M212 177 v5"/><path d="M296 176 v6"/>
+      </g>
+      <text x="44" y="212" text-anchor="middle">0</text>
+      <text x="128" y="212" text-anchor="middle">30</text>
+      <text x="212" y="212" text-anchor="middle">60</text>
+      <text x="296" y="212" text-anchor="middle">90</text>
+    </svg>
+
+    <button class="mk" data-sheet="archive" style="left:7%;top:8%" aria-label="查看调研小档案"><span>档案</span>i</button>
+    <button class="mk" data-sheet="trivia" style="left:93%;top:8%" aria-label="查看数字冷知识"><span>冷知识</span>?</button>
+    <button class="mk up" data-sheet="voice" style="left:7%;top:93%" aria-label="查看问卷表述"><span>会话语</span>"</button>
+    <button class="mk up" data-sheet="term" style="left:93%;top:93%" aria-label="查看术语说明"><span>术语</span>+</button>
+  </div>
+  <div class="cap"><b>同一把尺子。</b>照片段按日均时长折算：短视频约 90 分钟，稳定深度阅读约 25 分钟，前者是后者的 3.6 倍。虚线处为阅读被中断的位置意象。</div>
+</section>
+
+<!-- ================= 02 现状 ================= -->
+<section class="sec" id="s2">
+  <div class="sec-k"><span>02</span><em>现状</em></div>
+  <h2>一半人在“断断续续”地读</h2>
+  <p>在中青校媒面向大学生的问卷里，能稳定保持深度阅读的人是少数——<span class="num-t hl">20.47%</span>。超过一半（<span class="num-t">50.99%</span>）处在“断断续续”的中间状态：翻开过，也放下过。24.53% 的人只读碎片内容，另有 4.01% 几乎不主动阅读。</p>
+  <p>把一百个受访者铺成一张方格纸，结构会清楚得多：真正站住的那一条，很窄。</p>
+
+  <div class="fig">
+    <div class="waf" id="waffle" aria-label="每格代表百分之一，依次为稳定深读、断断续续、仅碎片、几乎不读"></div>
+    <div class="legend">
+      <div><em style="background:var(--brown-2)"></em>稳定深度阅读<b>20.47%</b></div>
+      <div><em style="background:var(--blue)"></em>断断续续阅读<b>50.99%</b></div>
+      <div><em style="background:var(--sage-2)"></em>仅碎片化阅读<b>24.53%</b></div>
+      <div><em style="background:var(--line)"></em>几乎不主动阅读<b>4.01%</b></div>
+    </div>
+    <div class="cap">每格代表 1% 的受访者。数据：中青校媒阅读偏好问卷调查（大学生群体）；口径与样本以原报告为准。</div>
+  </div>
+
+  <h3>时间去哪了</h3>
+  <p>受访大学生的日均短视频时长，最集中的一段是 1—2 小时。真正把时间推到两小时以上的，是另外 22.80%。</p>
+
+  <div class="bars fig" role="img" aria-label="短视频日均时长分布">
+    <div class="r"><span>＜30 分钟</span><div class="t"><i style="--w:44%"></i></div><span class="v">17.04%</span></div>
+    <div class="r"><span>30—60 分钟</span><div class="t"><i style="--w:56%"></i></div><span class="v">21.56%</span></div>
+    <div class="r"><span>1—2 小时</span><div class="t"><i style="--w:100%"></i></div><span class="v">38.60%</span></div>
+    <div class="r"><span>＞2 小时</span><div class="t"><i style="--w:59%"></i></div><span class="v">22.80%</span></div>
+  </div>
+  <div class="cap">条形长度按占比等比绘制。数据：中青校媒、中国青年网校园通讯社联合问卷。</div>
+
+  <h3>刷得越久，越读不完一本</h3>
+  <p>把受访者按短视频时长分成四档，再看每一档里“能坚持长文本精读”的比例——曲线几乎是直的往下跌。</p>
+
+  <div class="scrub" id="scrub">
+    <div class="scrub-head">
+      <div class="scrub-big"><span id="scrubNum">62</span><span>%</span></div>
+      <div class="scrub-side">
+        <p id="scrubCap">短视频日均使用 ＜30 分钟的人里，能坚持长文本精读的比例</p>
+      </div>
+    </div>
+    <div class="track-wrap">
+      <input type="range" min="0" max="3" step="1" value="0" id="scrubRange" aria-label="按短视频日均时长档位查看精读坚持度">
+      <div class="ticks">
+        <span>＜30 分钟</span><span>30—60 分钟</span><span>1—2 小时</span><span>＞2 小时</span>
+      </div>
+    </div>
+    <div class="trend">
+      <svg viewBox="0 0 340 132" aria-hidden="true">
+        <g stroke="#E7E2D6" stroke-width="1">
+          <path d="M28 24 H320"/><path d="M28 60 H320"/><path d="M28 96 H320"/>
+        </g>
+        <g fill="#857E70" font-size="9" font-family="sans-serif">
+          <text x="0" y="27">60%</text><text x="0" y="63">40%</text><text x="0" y="99">20%</text>
+        </g>
+        <path id="trendPath" d="M68 21 L148 52 L228 92 L308 118"
+              fill="none" stroke="#BC7A57" stroke-width="1.6" stroke-linecap="round"
+              stroke-dasharray="300" stroke-dashoffset="0"/>
+        <g id="trendDots" fill="#F7F5F0" stroke="#BC7A57" stroke-width="1.6">
+          <circle cx="68" cy="21" r="3.4"/><circle cx="148" cy="52" r="3.4"/>
+          <circle cx="228" cy="92" r="3.4"/><circle cx="308" cy="118" r="3.4"/>
+        </g>
+        <circle id="trendMark" cx="68" cy="21" r="7" fill="#BC7A57" opacity=".16"/>
+        <g fill="#857E70" font-size="9" font-family="sans-serif" text-anchor="middle">
+          <text x="68" y="126">＜30′</text><text x="148" y="126">30—60′</text>
+          <text x="228" y="126">1—2h</text><text x="308" y="126">＞2h</text>
+        </g>
+      </svg>
+    </div>
+    <div class="drag-note"><i></i><span>按住滑块左右拖动</span></div>
+  </div>
+  <div class="cap">纵轴为该档位受访者中“能坚持长文本精读”的比例。数据：中国国民心理健康发展报告分人群短视频时长调研、青年阅读专项调查。</div>
+
+  <div class="quiz" data-quiz>
+    <p class="quiz-q">上一次你连续读满三十分钟，是什么时候？</p>
+    <div class="opts">
+      <button class="opt" data-note="你已经站进那 20.47% 里，或者离它很近。守住的往往不是意志力，而是一个被固定下来的时段。">这周之内</button>
+      <button class="opt" data-note="你很可能就属于那 50.99%。不是不读，是每次刚沉下去就被打断了。">大概上个月</button>
+      <button class="opt" data-note="这个答案本身就是数据。断断续续之所以难被察觉，是因为它没有“开始”和“结束”这样的标志事件。">想不起来了</button>
+      <button class="opt" data-note="载体在变，“读完”的边界也在变——这恰恰是本次调查要把它量化下来的原因。">读电子书，说不清算不算</button>
+    </div>
+    <p class="quiz-a"></p>
+    <p class="quiz-hint">没有对错，只是想让这组数字里多一个你自己的坐标。</p>
+  </div>
+</section>
+<!-- ================= 03 场景还原 ================= -->
+<section class="sec" id="s3">
+  <div class="sec-k"><span>03</span><em>场景还原</em></div>
+  <h2>一页没有读完的书</h2>
+  <p>把日均时长的结构摊到一个具体的晚上，它会变成这样。画面里有五处细节，每一处都对应一段时间。逐一点开，把这一晚拼起来。</p>
+
+  <div class="scene-wrap">
+    <svg viewBox="0 0 360 300" aria-label="宿舍书桌夜景，可点击五处细节">
+      <defs>
+        <filter id="rough" x="-6%" y="-6%" width="112%" height="112%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="2" seed="9" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <linearGradient id="lampGlow" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#F6E4C9" stop-opacity=".95"/>
+          <stop offset="1" stop-color="#F6E4C9" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="screenGlow" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#DCE7EC"/>
+          <stop offset="1" stop-color="#C3D3DC"/>
+        </linearGradient>
+      </defs>
+
+      <rect width="360" height="300" fill="#F3EFE6"/>
+      <rect y="196" width="360" height="104" fill="#E6DCC7"/>
+      <path d="M0 196.5H360" stroke="#C4BBA6" stroke-width="1.2"/>
+
+      <g>
+        <rect x="24" y="14" width="128" height="92" fill="#DCE6EB" stroke="#B7AE9C" stroke-width="1.1"/>
+        <path d="M88 14 V106 M24 60 H152" stroke="#B7AE9C" stroke-width="1.1"/>
+        <rect x="32" y="66" width="42" height="40" fill="#CBD6DA"/>
+        <rect x="100" y="74" width="44" height="32" fill="#D2DBDE"/>
+        <g fill="#F7F5F0" opacity=".85">
+          <rect x="40" y="74" width="4" height="4"/><rect x="56" y="84" width="4" height="4"/>
+          <rect x="112" y="82" width="4" height="4"/><rect x="128" y="92" width="4" height="4"/>
+        </g>
+        <circle cx="124" cy="38" r="8.5" fill="#F7F5F0" stroke="#C9C2B2" stroke-width=".8"/>
+      </g>
+
+      <g>
+        <circle cx="188" cy="44" r="19" fill="#F7F5F0" stroke="#B7AE9C" stroke-width="1.1"/>
+        <path d="M188 44 L184.9 37.6" stroke="#4B463E" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M188 44 L198.5 40.6" stroke="#4B463E" stroke-width="1.1" stroke-linecap="round"/>
+        <circle cx="188" cy="44" r="1.6" fill="#4B463E"/>
+      </g>
+
+      <g>
+        <rect x="218" y="6" width="134" height="146" fill="#E9E0CE" stroke="#C1B8A2" stroke-width="1.1"/>
+        <path d="M218 56 H352 M218 104 H352" stroke="#C9C2B2" stroke-width="1.1"/>
+        <g stroke="none">
+          <rect x="226" y="20" width="7" height="36" fill="#B9C9D4"/>
+          <rect x="235" y="26" width="6" height="30" fill="#D8C3A5"/>
+          <rect x="243" y="16" width="8" height="40" fill="#CBD6C7"/>
+          <rect x="253" y="24" width="6" height="32" fill="#E1E8EC"/>
+          <rect x="261" y="30" width="7" height="26" fill="#D8C3A5"/>
+          <rect x="228" y="68" width="7" height="36" fill="#D8C3A5"/>
+          <rect x="237" y="74" width="6" height="30" fill="#CBD6C7"/>
+          <rect x="245" y="66" width="8" height="38" fill="#E1E8EC"/>
+          <rect x="255" y="72" width="7" height="32" fill="#B9C9D4"/>
+          <rect x="330" y="66" width="9" height="38" fill="#D8C3A5" opacity=".7"/>
+        </g>
+        <rect x="226" y="112" width="8" height="38" fill="#C9C2B2" opacity=".65"/>
+        <rect x="236" y="118" width="7" height="32" fill="#E1E8EC"/>
+        <rect x="245" y="110" width="9" height="40" fill="#D8C3A5" opacity=".8"/>
+      </g>
+
+      <g>
+        <path d="M94 142 L130 142 L146 194 L78 194 Z" fill="url(#lampGlow)" opacity=".8"/>
+        <path d="M101 126 H125 L132 146 H94 Z" fill="#F8F1E1" stroke="#BDB49F" stroke-width="1.2"/>
+        <path d="M113 146 V188" stroke="#BDB49F" stroke-width="1.8"/>
+        <ellipse cx="113" cy="192" rx="18" ry="4.6" fill="#DED3BB" stroke="#BDB49F" stroke-width="1.1"/>
+        <path d="M96 146 H130" stroke="#D8C3A5" stroke-width="1.2" opacity=".9"/>
+      </g>
+
+      <g>
+        <ellipse cx="153" cy="252" rx="68" ry="7" fill="#B7AE9C" opacity=".3"/>
+        <path d="M92 250 V222 Q123 213 154 222 V250 Q123 241 92 250 Z" fill="#FBF9F5" stroke="#B7AE9C" stroke-width="1.1"/>
+        <path d="M154 222 Q185 213 214 222 V250 Q185 241 154 250 Z" fill="#F7F5F0" stroke="#B7AE9C" stroke-width="1.1"/>
+        <path d="M154 222 V250" stroke="#C9C2B2" stroke-width="1"/>
+        <g stroke="#DDD6C6" stroke-width=".9" stroke-linecap="round">
+          <path d="M100 228 H146"/><path d="M100 234 H146"/><path d="M100 240 H132"/>
+          <path d="M162 228 H208"/><path d="M162 234 H208"/><path d="M162 240 H190"/>
+        </g>
+        <path d="M214 224 L222 216 L222 240 Z" fill="#E7DCCE" stroke="#C9C2B2" stroke-width=".8"/>
+      </g>
+
+      <ellipse cx="56" cy="288" rx="32" ry="5" fill="#B7AE9C" opacity=".26"/>
+      <g transform="rotate(-6 56 262)">
+        <rect x="30" y="238" width="54" height="48" fill="#EFE0BC" stroke="#D9C9A2" stroke-width=".9"/>
+        <path d="M38 252 H74 M38 260 H70 M38 268 H60" stroke="#B9A57C" stroke-width=".9" stroke-linecap="round" opacity=".8"/>
+      </g>
+
+      <ellipse cx="258" cy="292" rx="30" ry="5" fill="#B7AE9C" opacity=".3"/>
+      <g transform="rotate(-4 258 252)">
+        <rect x="232" y="214" width="52" height="78" rx="7" fill="#4B463E"/>
+        <rect x="236" y="220" width="44" height="66" rx="3" fill="url(#screenGlow)"/>
+        <rect x="240" y="226" width="36" height="14" rx="2" fill="#F7F5F0" opacity=".55"/>
+        <rect x="240" y="244" width="36" height="14" rx="2" fill="#F7F5F0" opacity=".38"/>
+        <rect x="240" y="262" width="36" height="14" rx="2" fill="#F7F5F0" opacity=".24"/>
+        <rect x="252" y="288" width="12" height="2" rx="1" fill="#857E70" opacity=".5"/>
+      </g>
+
+      <g class="spot" data-spot="window" role="button" tabindex="0" aria-label="查看窗外与时间">
+        <circle class="ring" cx="188" cy="44" r="15"/>
+        <circle cx="188" cy="44" r="20" fill="transparent"/>
+        <circle class="dot" cx="188" cy="44" r="9"/>
+        <text class="idx" x="188" y="44">1</text>
+      </g>
+      <g class="spot" data-spot="note" role="button" tabindex="0" aria-label="查看便利贴">
+        <circle class="ring" cx="58" cy="262" r="14"/>
+        <circle cx="58" cy="262" r="22" fill="transparent"/>
+        <circle class="dot" cx="58" cy="262" r="9"/>
+        <text class="idx" x="58" y="262">2</text>
+      </g>
+      <g class="spot" data-spot="lamp" role="button" tabindex="0" aria-label="查看台灯">
+        <circle class="ring" cx="112" cy="126" r="14"/>
+        <circle cx="112" cy="126" r="22" fill="transparent"/>
+        <circle class="dot" cx="112" cy="126" r="9"/>
+        <text class="idx" x="112" y="126">3</text>
+      </g>
+      <g class="spot" data-spot="book" role="button" tabindex="0" aria-label="查看摊开的书">
+        <circle class="ring" cx="154" cy="232" r="14"/>
+        <circle cx="154" cy="232" r="22" fill="transparent"/>
+        <circle class="dot" cx="154" cy="232" r="9"/>
+        <text class="idx" x="154" y="232">4</text>
+      </g>
+      <g class="spot" data-spot="phone" role="button" tabindex="0" aria-label="查看手机">
+        <circle class="ring" cx="258" cy="250" r="14"/>
+        <circle cx="258" cy="250" r="22" fill="transparent"/>
+        <circle class="dot" cx="258" cy="250" r="9"/>
+        <text class="idx" x="258" y="250">5</text>
+      </g>
+    </svg>
+
+    <div class="scene-bar">
+      <span>已拼合 <b id="spotCount">0</b> / 5</span>
+      <div class="scene-dots" id="spotDots"><i></i><i></i><i></i><i></i><i></i></div>
+      <span id="spotClock">—</span>
+    </div>
+
+    <div class="scene-done" id="sceneDone">
+      <span style="font-family:var(--serif);color:var(--clay);font-size:12px;letter-spacing:.12em">这一晚</span><br>
+      21:47 打开手机 · 22:05 拧开台灯 · 22:29 放下手机 · 22:50 翻开第 3 页 · 23:12 关灯。<br>
+      两个小时里，书被翻开过，但一页也没有前进。
+    </div>
+  </div>
+  <div class="cap">场景为基于调研时长结构的示意复原，不对应任何特定个体；细节用于呈现阅读被中断的典型形态。</div>
+</section>
+
+<!-- ================= 04 时间线 ================= -->
+<section class="sec" id="s4">
+  <div class="sec-k"><span>04</span><em>时间线</em></div>
+  <h2>这条曲线是怎么测出来的</h2>
+  <p>“阅读变浅”长期只是一种感觉。直到几份问卷把它拆成了可以比较的数字。</p>
+
+  <div class="tl-panel" id="tlPanel">
+    <div class="tl-shot on">
+      <svg viewBox="0 0 340 196" aria-hidden="true">
+        <rect width="340" height="196" fill="#EDE5D6"/>
+        <g stroke="#C9C2B2" stroke-width="1"><path d="M28 160 H312"/><path d="M28 40 V160"/></g>
+        <path d="M40 132 C 80 128, 96 96, 132 92 S 196 104, 232 78 S 276 44, 300 38"
+              fill="none" stroke="#7A93A9" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M40 148 C 90 146, 120 140, 160 134 S 240 120, 300 112"
+              fill="none" stroke="#A17A50" stroke-width="1.4" stroke-dasharray="4 4"/>
+        <g fill="#7A93A9"><circle cx="132" cy="92" r="2.6"/><circle cx="232" cy="78" r="2.6"/><circle cx="300" cy="38" r="2.6"/></g>
+        <text x="28" y="182" font-size="9" fill="#857E70" font-family="sans-serif" letter-spacing="1">使用强度 / 心理状态</text>
+      </svg>
+    </div>
+    <div class="tl-shot">
+      <svg viewBox="0 0 340 196" aria-hidden="true">
+        <rect width="340" height="196" fill="#E7E4DA"/>
+        <g>
+          <rect x="52" y="58" width="86" height="112" fill="#F7F5F0" stroke="#B7AE9C" stroke-width="1.1"/>
+          <rect x="60" y="48" width="86" height="112" fill="#FBF9F5" stroke="#B7AE9C" stroke-width="1.1"/>
+          <g stroke="#DDD6C6" stroke-width="1"><path d="M70 68 H136"/><path d="M70 80 H136"/><path d="M70 92 H136"/><path d="M70 104 H112"/></g>
+        </g>
+        <g>
+          <rect x="186" y="70" width="70" height="100" rx="7" fill="#F7F5F0" stroke="#B7AE9C" stroke-width="1.1"/>
+          <rect x="193" y="80" width="56" height="34" fill="#E1E8EC"/>
+          <rect x="193" y="120" width="56" height="8" fill="#DDD6C6"/>
+          <rect x="193" y="134" width="40" height="8" fill="#DDD6C6"/>
+        </g>
+        <path d="M262 120 h44 M262 134 h30" stroke="#A17A50" stroke-width="1.2" stroke-linecap="round" opacity=".6"/>
+        <text x="28" y="182" font-size="9" fill="#857E70" font-family="sans-serif" letter-spacing="1">电子书 / 每月 1—3 本</text>
+      </svg>
+    </div>
+    <div class="tl-shot">
+      <svg viewBox="0 0 340 196" aria-hidden="true">
+        <rect width="340" height="196" fill="#EFE9DC"/>
+        <circle cx="102" cy="86" r="46" fill="#D8C3A5" opacity=".55"/>
+        <circle cx="176" cy="86" r="60" fill="#B9C9D4" opacity=".55"/>
+        <circle cx="258" cy="86" r="38" fill="#CBD6C7" opacity=".6"/>
+        <g fill="#4B463E" font-family="sans-serif" font-size="10" text-anchor="middle">
+          <text x="102" y="90">20.47%</text><text x="176" y="90">50.99%</text><text x="258" y="90">24.53%</text>
+        </g>
+        <g fill="#857E70" font-family="sans-serif" font-size="8.5" text-anchor="middle">
+          <text x="102" y="160">稳定深读</text><text x="176" y="166">断断续续</text><text x="258" y="144">仅碎片</text>
+        </g>
+      </svg>
+    </div>
+    <div class="tl-shot">
+      <svg viewBox="0 0 340 196" aria-hidden="true">
+        <rect width="340" height="196" fill="#F1EEE6"/>
+        <rect x="44" y="26" width="252" height="146" fill="#FBF9F5" stroke="#C9C2B2" stroke-width="1.1"/>
+        <path d="M44 62 H296" stroke="#C9C2B2" stroke-width="1"/>
+        <g stroke="#C9C2B2" stroke-width="1.4"><path d="M60 40 H140"/></g>
+        <g fill="#DDD6C6">
+          <rect x="60" y="78" width="52" height="78"/>
+          <rect x="120" y="78" width="52" height="52"/>
+          <rect x="180" y="78" width="52" height="66"/>
+        </g>
+        <rect x="242" y="78" width="42" height="66" fill="#E1E8EC"/>
+        <g stroke="#DDD6C6" stroke-width="1">
+          <path d="M60 170 H284"/><path d="M60 180 H240"/>
+        </g>
+      </svg>
+    </div>
+    <div class="tl-shot">
+      <svg viewBox="0 0 340 196" aria-hidden="true">
+        <rect width="340" height="196" fill="#E9E4D9"/>
+        <g stroke="#B7AE9C" stroke-width="1.2" fill="none">
+          <path d="M60 44 V120 H170"/><path d="M60 160 V120"/><path d="M280 44 V120 H170"/><path d="M280 160 V120"/>
+        </g>
+        <circle cx="170" cy="120" r="26" fill="#F7F5F0" stroke="#BC7A57" stroke-width="1.4"/>
+        <circle cx="170" cy="120" r="9" fill="#BC7A57" opacity=".25"/>
+        <g fill="#857E70" font-family="sans-serif" font-size="8.5">
+          <text x="60" y="36" text-anchor="middle">2024</text>
+          <text x="60" y="176" text-anchor="middle">2026.04</text>
+          <text x="280" y="36" text-anchor="middle">2026.05</text>
+          <text x="280" y="176" text-anchor="middle">2026</text>
+        </g>
+        <text x="170" y="124" text-anchor="middle" font-family="serif" font-size="10" fill="#4B463E">今天</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="tl-txt">
+    <div class="tl-d" id="tlDate">2024</div>
+    <h3 class="tl-h" id="tlTitle">把“刷多久”变成可以测量的变量</h3>
+    <p class="tl-p" id="tlDesc">《中国国民心理健康发展报告》分人群短视频时长调研，把使用强度与心理状态放进同一份问卷，按人群分层统计。</p>
+  </div>
+
+  <div class="tl-rail" id="tlRail">
+    <button class="tl-node on" data-i="0"><em>2024</em><span>心理健康报告</span></button>
+    <button class="tl-node" data-i="1"><em>2026.04</em><span>校园通讯社</span></button>
+    <button class="tl-node" data-i="2"><em>2026.05</em><span>中青校媒</span></button>
+    <button class="tl-node" data-i="3"><em>2026</em><span>新京报×中传</span></button>
+    <button class="tl-node" data-i="4"><em>现在</em><span>本专题</span></button>
+  </div>
+  <div class="tl-hint"><span class="pin"></span><span>左右滑动时间轴</span><span class="pin"></span></div>
+</section>
+
+<!-- ================= 05 对比 ================= -->
+<section class="sec" id="s5">
+  <div class="sec-k"><span>05</span><em>对比</em></div>
+  <h2>同一本书，两种抵达</h2>
+  <p>35% 的受访大学生用短视频“快速了解梗概”，28% 用来“种草新书”。梗概能让你知道一个故事，却很难让你经历它。</p>
+
+  <div class="cmp" id="cmp" style="--p:50%">
+    <div class="lay-a">
+      <svg viewBox="0 0 340 391" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="340" height="391" fill="#FBF9F5"/>
+        <rect x="0.5" y="0.5" width="339" height="390" fill="none" stroke="#E7E2D6"/>
+        <g fill="#C9C2B2" font-family="serif">
+          <text x="34" y="46" font-size="10" letter-spacing="2">原 著</text>
+          <text x="34" y="368" font-size="10" letter-spacing="1">087</text>
+        </g>
+        <path d="M34 58 H306" stroke="#E7E2D6"/>
+        <rect x="34" y="78" width="272" height="7" rx="1" fill="#C4BCA9"/>
+        <g fill="#D5CEBE">
+          <rect x="34" y="104" width="272" height="5"/><rect x="34" y="118" width="272" height="5"/>
+          <rect x="34" y="132" width="272" height="5"/><rect x="34" y="146" width="248" height="5"/>
+          <rect x="34" y="172" width="272" height="5"/><rect x="34" y="186" width="272" height="5"/>
+          <rect x="34" y="200" width="272" height="5"/><rect x="34" y="214" width="272" height="5"/>
+          <rect x="34" y="228" width="196" height="5"/>
+          <rect x="34" y="254" width="272" height="5"/><rect x="34" y="268" width="272" height="5"/>
+          <rect x="34" y="282" width="272" height="5"/><rect x="34" y="296" width="272" height="5"/>
+          <rect x="34" y="310" width="272" height="5"/><rect x="34" y="324" width="150" height="5"/>
+        </g>
+        <rect x="292" y="62" width="6" height="150" fill="#D8C3A5" opacity=".7"/>
+      </svg>
+    </div>
+    <div class="lay-b">
+      <svg viewBox="0 0 340 391" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="340" height="391" fill="#4A463D"/>
+        <rect x="22" y="46" width="128" height="184" rx="4" fill="#565248"/>
+        <rect x="22" y="46" width="128" height="184" rx="4" fill="none" stroke="#6E695D"/>
+        <circle cx="250" cy="132" r="35" fill="#F7F5F0" opacity=".13"/>
+        <path d="M242 115 L267 132 L242 149 Z" fill="#F7F5F0" opacity=".9"/>
+        <g fill="#F7F5F0" font-family="sans-serif">
+          <text x="184" y="216" font-size="13" opacity=".95">三分钟看完《活着》</text>
+          <text x="184" y="238" font-size="10" opacity=".55">解说 · 1.5 倍速 · 78%</text>
+        </g>
+        <rect x="184" y="258" width="132" height="3" fill="#F7F5F0" opacity=".18"/>
+        <rect x="184" y="258" width="103" height="3" fill="#BC7A57"/>
+        <circle cx="287" cy="259.5" r="4" fill="#BC7A57"/>
+        <g fill="#F7F5F0" opacity=".45" font-family="sans-serif" font-size="9.5">
+          <text x="184" y="292">“原著看到一半就停了”</text>
+          <text x="184" y="310">“求三分钟讲完”</text>
+        </g>
+        <g fill="#F7F5F0" opacity=".3" font-family="sans-serif" font-size="9">
+          <text x="184" y="342">点赞 2.3 万</text>
+        </g>
+      </svg>
+    </div>
+    <div class="cmp-handle" id="cmpHandle">
+      <div class="cmp-knob">
+        <svg viewBox="0 0 16 16" fill="none"><path d="M6 3 2.5 8 6 13M10 3l3.5 5L10 13" stroke="#4B463E" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+    <span class="cmp-tag l">原著</span>
+    <span class="cmp-tag r">三分钟解说</span>
+  </div>
+  <div class="cap">左右拖动中间的圆钮。左侧为长文本形态，右侧为短视频解说形态；画面为示意，书目仅作举例，不对应具体作品内容。</div>
+
+  <p style="margin-top:26px">我们并不缺少“知道”的途径。缺的是在知道之后，还愿意待在文字里，等某个句子慢慢生效的那段时间。解说给的是结论，原著给的是过程——共情通常发生在过程里。</p>
+</section>
+<!-- ================= 06 辩证 ================= -->
+<section class="sec" id="s6">
+  <div class="sec-k"><span>06</span><em>辩证</em></div>
+  <h2>浅阅读不是原罪</h2>
+  <p>调查里有一个容易被跳过的分叉：碎片内容并不总是深度阅读的对立面，它经常是入口。28% 的人因为一段视频去找了新书，35% 用它快速了解梗概，22% 拿它查知识点，只有 15% 纯粹为了娱乐。</p>
+
+  <div class="fig rose">
+    <svg viewBox="0 0 340 220" aria-label="短视频阅读内容的目的分布玫瑰图">
+      <g>
+        <path d="M170 120 Q156 75 170 38 Q184 75 170 120 Z" fill="#B9C9D4" opacity=".92"/>
+        <path d="M170 120 Q203 108 236 120 Q203 132 170 120 Z" fill="#D8C3A5" opacity=".92"/>
+        <path d="M170 120 Q156 149 170 172 Q184 149 170 120 Z" fill="#CBD6C7" opacity=".92"/>
+        <path d="M170 120 Q152 110 134 120 Q152 130 170 120 Z" fill="#E5C4AE" opacity=".9"/>
+      </g>
+      <circle cx="170" cy="120" r="13" fill="#F7F5F0" stroke="#B7AE9C" stroke-width="1.1"/>
+      <circle cx="170" cy="120" r="3" fill="#BC7A57"/>
+      <g text-anchor="middle">
+        <text class="rl" x="170" y="16">快速了解梗概</text>
+        <text class="rv" x="170" y="32">35%</text>
+      </g>
+      <g text-anchor="start">
+        <text class="rl" x="244" y="116">导读种草新书</text>
+        <text class="rv" x="244" y="132">28%</text>
+      </g>
+      <g text-anchor="middle">
+        <text class="rl" x="170" y="190">学习知识点</text>
+        <text class="rv" x="170" y="206">22%</text>
+      </g>
+      <g text-anchor="end">
+        <text class="rl" x="126" y="116">娱乐消遣</text>
+        <text class="rv" x="126" y="132">15%</text>
+      </g>
+    </svg>
+  </div>
+  <div class="cap">花瓣长度对应动机占比，四类合计 100%。数据：中青校媒；同一受访者可有多重动机，此处取其主选项。</div>
+
+  <p style="margin-top:24px">换句话说，短视频正在承担“导读”的职能。它的问题不在于把书讲得太快，而在于讲完之后，很少有人接着往下走一步。</p>
+
+  <div class="quiz" data-quiz>
+    <p class="quiz-q">刷到一个好书解读视频，你更可能——</p>
+    <div class="opts">
+      <button class="opt" data-note="收藏夹是很多人的“未完成的阅读”。它的问题不在保存，而在从没被安排进一个具体的时刻。">先收藏，等有空再看</button>
+      <button class="opt" data-note="35% 的受访者选择“快速了解梗概”。这也是一种获取，只是它接管不了“经历”。">看完解说就够了</button>
+      <button class="opt" data-note="你正是“入口 → 深读”这条路径成立的样子。28% 的人由视频种草新书，差别只在有没有那下一步。">去找原书读一段</button>
+      <button class="opt" data-note="注意力先被别处拿走了。这也解释了为什么“想读”和“读了”之间，总隔着一层。">干脆划走</button>
+    </div>
+    <p class="quiz-a"></p>
+    <p class="quiz-hint">没有对错。四个答案在调研里都有对应的影子。</p>
+  </div>
+
+  <h3>破局：把锚放回去</h3>
+  <p>受访大学生自己给出的方案，比想象中务实。要的不是“戒掉短视频”，而是把阅读重新放进一个可以站住的位置。</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 340 220" aria-label="受访大学生愿意尝试的改善方式，涟漪扩散图">
+      <g fill="none" stroke="#CBD6C7" stroke-dasharray="2 4">
+        <circle cx="170" cy="120" r="64"/>
+        <circle cx="170" cy="120" r="57"/>
+        <circle cx="170" cy="120" r="50"/>
+        <circle cx="170" cy="120" r="39"/>
+      </g>
+      <circle cx="170" cy="120" r="24" fill="#EFE6D7" stroke="#D8C3A5"/>
+      <text x="170" y="118" text-anchor="middle" class="rc">改变</text>
+      <text x="170" y="130" text-anchor="middle" class="rc">诉求</text>
+
+      <circle cx="109.9" cy="98.1" r="3.2" fill="#BC7A57"/>
+      <circle cx="184.8" cy="64.9" r="3.2" fill="#BC7A57"/>
+      <circle cx="218.3" cy="132.9" r="3.2" fill="#BC7A57"/>
+      <circle cx="166.6" cy="158.9" r="3.2" fill="#BC7A57"/>
+
+      <g text-anchor="end">
+        <text class="rl" x="94.8" y="92">固定阅读时段</text>
+        <text class="rv" x="94.8" y="106">61%</text>
+      </g>
+      <g text-anchor="middle">
+        <text class="rl" x="188.9" y="50">短视频只做引子</text>
+        <text class="rv" x="188.9" y="64">54%</text>
+      </g>
+      <g text-anchor="start">
+        <text class="rl" x="233.8" y="137">区分信息来源</text>
+        <text class="rv" x="233.8" y="151">48%</text>
+      </g>
+      <g text-anchor="middle">
+        <text class="rl" x="165.2" y="175">参与共读活动</text>
+        <text class="rv" x="165.2" y="189">37%</text>
+      </g>
+    </svg>
+  </div>
+  <div class="cap">环距对应选择该项的受访比例。数据：中青校媒、中国青年网校园通讯社联合问卷（多选）。</div>
+</section>
+</main>
+
+<!-- ================= 07 收尾 ================= -->
+<footer class="end" id="end">
+  <div class="rule short" style="background:var(--clay);height:2px;width:34px;margin-bottom:24px"></div>
+  <p class="end-line">浅读可以为帆，<br><em>深读才是锚</em>。</p>
+  <p>数据并没有证明短视频“导致”了深度阅读的流失。它显示的是两件事同时发生：一边是日均 90 分钟的高强度滑动，一边是 25 分钟的静读。</p>
+  <p>而真正值得留意的是中间那 50.99%——不是少数人完全不读，是多数人停在“翻开过、没读完”的位置上。中间状态是可以被推动的：一个固定时段，一次不被打断的半小时，一本确实想读的书。</p>
+
+  <button class="share" id="shareBtn">
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M8 1v9M4.6 6.4 8 9.8l3.4-3.4M2 11.2v2.2h12v-2.2" stroke="#F7F5F0" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    分享这份观察
+  </button>
+
+  <div class="srcs">
+    <h5>数据与资料来源</h5>
+    <ol>
+      <li>中青校媒（中国青年报）《有数青年｜超半数受访者期待通过阅读增加知识、升华思想》，2026 年 5 月。<br><a href="http://t.m.youth.cn/transfer/index/url/news.youth.cn/jsxw/202605/t20260501_16637626.htm" target="_blank" rel="noopener">t.m.youth.cn/…20260501_16637626.htm</a></li>
+      <li>中国青年网校园通讯社《大学生阅读情况调查：超半数每月读书 1—3 本，超八成主要读电子书》，2026 年 4 月。<br><a href="http://t.m.youth.cn/transfer/index/url/news.youth.cn/jsxw/202604/t20260423_16623401.htm" target="_blank" rel="noopener">t.m.youth.cn/…20260423_16623401.htm</a></li>
+      <li>《中国国民心理健康发展报告》分人群短视频时长调研《2024 年不同人群短视频使用强度与心理健康状况调查报告》。<br><a href="https://www.pishu.com.cn/skwx_ps/initDatabaseDetail?siteId=14&amp;contentId=16193850&amp;contentType=literature" target="_blank" rel="noopener">pishu.com.cn / 皮书数据库</a></li>
+      <li>新京报 × 中国传媒大学新闻传播学部《读书周丨指尖诗书 此刻读书——当代大学生文字阅读现状调查》，2026 年。<br><a href="https://m.bjnews.com.cn/detail/1793454678019878.html" target="_blank" rel="noopener">m.bjnews.com.cn/detail/1793454678019878.html</a></li>
+      <li>新京报 × 中国传媒大学新闻传播学部《读书周丨当 AI 坐上书桌：一项关于大学生阅读方式的调查》，2026 年。<br><a href="https://m.bjnews.com.cn/detail/1793283188019610.html" target="_blank" rel="noopener">m.bjnews.com.cn/detail/1793283188019610.html</a></li>
+    </ol>
+  </div>
+
+  <div class="disc">
+    <b>编辑说明。</b>文中“会话语”为问卷开放题高频表述的整理转写，不对应任何单一受访者的原话；第 03 节场景为依据日均时长结构所作的示意复原，不对应特定个体；第 05 节书目仅作举例，画面不呈现具体作品内容。各来源的调查口径、样本量与时间不同，本文只作结构性对照，不做跨样本的严格因果推断。
+  </div>
+
+  <div class="sign">
+    <div>
+      <b>浅读慎行，深读渐远</b>
+      数据新闻专题 · 竖屏版
+    </div>
+    <div style="text-align:right">
+      制作：张鲁钰、胡洢<br>2026
+    </div>
+  </div>
+</footer>
+
+</div><!-- /#app -->
+<div class="mask" id="mask"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet-grab"></div>
+  <div class="sheet-k"><i></i><span id="sheetKind">档案</span></div>
+  <div class="sheet-time" id="sheetTime"></div>
+  <h4 id="sheetTitle"></h4>
+  <div id="sheetBody"></div>
+  <p class="note" id="sheetNote"></p>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------------- sheets ---------------- */
+  var SHEETS = {
+    archive: {
+      kind: "调研档案",
+      title: "三份问卷，各测一件事",
+      body: "<p><b>中青校媒</b>｜面向大学生的阅读偏好问卷，测量阅读时长结构与阅读动机。</p>" +
+            "<p><b>中国青年网校园通讯社</b>｜全国大学生阅读情况问卷，测量阅读量、载体与习惯。</p>" +
+            "<p><b>《中国国民心理健康发展报告》</b>｜分人群短视频使用强度调查，把使用强度与心理状态并置在同一份问卷里。</p>",
+      note: "三份调查的样本量、调查时间与抽样方式不同，本文只作结构性对照，不做跨样本的因果推断。"
+    },
+    trivia: {
+      kind: "数字冷知识",
+      title: "25 分钟，大约是多少",
+      body: "<p>按每天刷 90 分钟、每条视频平均 15 秒估算，一天大约滑过 <b>360 条</b>。</p>" +
+            "<p>25 分钟，差不多是这 360 条里的 <b>100 条</b>——也接近把一本书的某一章，真正读完一次所需要的时长。</p>" +
+            "<p>两者在同一块屏幕上争夺的，其实是同一件东西：<b>一段不被打断的注意力</b>。</p>",
+      note: "换算为便于理解的估算，并非调查的原始指标。"
+    },
+    voice: {
+      kind: "会话语",
+      title: "“不是不想读，是手已经先动了”",
+      body: "<p class=\"q\">我知道该读书，可一坐下就顺手点开了短视频。等我反应过来，四十分钟过去了。</p>" +
+            "<p class=\"q\">书是买的，也放在桌上。但刷完那些视频之后，脑子是涨的，读不进去。</p>",
+      note: "以上为问卷开放题高频表述的整理转写，不对应任何单一受访者的原话；正式发布前建议替换为实地采访的原声。"
+    },
+    term: {
+      kind: "术语说明",
+      title: "本文所说的“深度阅读”",
+      body: "<p>指能够持续投入、以理解与思考为目标的长文本阅读，通常需要单次连续的、较少被打断的时间。</p>" +
+            "<p>它与“以获取梗概为目的的碎片浏览”相对。这个定义是本文的操作性定义，用于把两种阅读形态放到同一把尺子上比较，不等同于各调查的原始变量定义。</p>",
+      note: "编辑注，非数据来源方的表述。"
+    },
+    window: {
+      kind: "场景细节 · 时间", time: "23:12", spot: 1,
+      title: "对面那栋楼的灯，先睡了",
+      body: "<p>窗帘一直没拉。窗里是“自习到深夜”的证据，窗外是别人已经关掉的灯。</p>" +
+            "<p>23:12 这个时间点，屏幕的亮度第一次超过了台灯——不是因为屏幕更亮，而是因为台灯被关掉了。</p>",
+      note: ""
+    },
+    note: {
+      kind: "场景细节 · 计划", time: "白天", spot: 2,
+      title: "计划写得很具体，地点没写",
+      body: "<p>便利贴上写着“今天读完这一章”。有章节，有要求，唯独没有写：几点开始、在哪里读。</p>" +
+            "<p>多数计划落空，不是因为目标太高，而是因为它没有被放进一个具体的时段。</p>",
+      note: ""
+    },
+    lamp: {
+      kind: "场景细节 · 动作", time: "22:05", spot: 3,
+      title: "台灯是这一晚唯一的仪式感",
+      body: "<p>拧开台灯，几乎等于对自己宣布“现在开始学习”。这个动作完成得非常顺利。</p>" +
+            "<p>灯亮着，光照在摊开的那一页上，也照在手机屏幕上。两个小时里它没有熄灭，被照亮的却始终是同一页。</p>",
+      note: ""
+    },
+    book: {
+      kind: "场景细节 · 进度", time: "22:50", spot: 4,
+      title: "第 3 页，卡了四十分钟",
+      body: "<p>书是摊开的，不是合着的。这个细节说明它没有被放弃，只是没有被推进。</p>" +
+            "<p>判断“读过”的从来不是翻开的姿态，而是翻过的页数。</p>",
+      note: ""
+    },
+    phone: {
+      kind: "场景细节 · 时长", time: "21:47", spot: 5,
+      title: "本来只想看五分钟",
+      body: "<p>21:47 点亮屏幕，22:29 抬头。中间是 42 分钟——按每条 15 秒计，大约滑过 168 条。</p>" +
+            "<p>而受访大学生的日均短视频时长是 90 分钟，折算下来，每天约 360 条。</p>",
+      note: "时长换算为示意估算。"
+    }
+  };
+
+  var mask = $("#mask"), sheet = $("#sheet"), toast = $("#toast");
+  var sKind = $("#sheetKind"), sTime = $("#sheetTime"), sTitle = $("#sheetTitle"),
+      sBody = $("#sheetBody"), sNote = $("#sheetNote");
+  var sheetOpen = false, lastFocus = null;
+
+  function openSheet(id, srcEl) {
+    var d = SHEETS[id];
+    if (!d) return;
+    lastFocus = srcEl || document.activeElement;
+    sKind.textContent = d.kind || "细节";
+    sTime.textContent = d.time || "";
+    sTime.style.display = d.time ? "inline-flex" : "none";
+    sTitle.textContent = d.title;
+    sBody.innerHTML = d.body || "";
+    sNote.textContent = d.note || "";
+    sNote.style.display = d.note ? "block" : "none";
+    mask.classList.add("on");
+    sheet.classList.add("on");
+    sheet.scrollTop = 0;
+    sheetOpen = true;
+    document.body.style.overflow = "hidden";
+    if (srcEl) srcEl.classList.add("seen");
+    markSpot(id);
+    setTimeout(function () { sheet.focus && sheet.focus(); }, 30);
+  }
+  function closeSheet() {
+    mask.classList.remove("on");
+    sheet.classList.remove("on");
+    sheetOpen = false;
+    document.body.style.overflow = "";
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  mask.addEventListener("click", closeSheet);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && sheetOpen) closeSheet();
+  });
+
+  $$("[data-sheet]").forEach(function (b) {
+    b.addEventListener("click", function () { openSheet(b.dataset.sheet, b); });
+  });
+
+  /* ---------------- scene spots ---------------- */
+  var found = [];
+  var spotCount = $("#spotCount"), spotClock = $("#spotClock"),
+      spotDots = $$("#spotDots i"), sceneDone = $("#sceneDone");
+
+  function markSpot(id) {
+    var d = SHEETS[id];
+    if (!d || !d.spot) return;
+    if (found.indexOf(id) > -1) return;
+    found.push(id);
+    var g = $('.spot[data-spot="' + id + '"]');
+    if (g) g.classList.add("found");
+    spotCount.textContent = String(found.length);
+    spotClock.textContent = d.time || "—";
+    spotDots.forEach(function (el, i) {
+      el.classList.toggle("on", i < found.length);
+    });
+    if (found.length === 5) sceneDone.classList.add("on");
+  }
+  $$(".spot").forEach(function (g) {
+    function act() { openSheet(g.dataset.spot, g); }
+    g.addEventListener("click", act);
+    g.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); act(); }
+    });
+  });
+
+  /* ---------------- waffle ---------------- */
+  var waf = $("#waffle");
+  if (waf) {
+    var seq = [];
+    var i;
+    for (i = 0; i < 20; i++) seq.push("b");
+    for (i = 0; i < 51; i++) seq.push("l");
+    for (i = 0; i < 25; i++) seq.push("s");
+    for (i = 0; i < 4; i++) seq.push("n");
+    seq.forEach(function (c, k) {
+      var d = document.createElement("i");
+      d.className = c;
+      d.style.transitionDelay = (k * 8) + "ms";
+      waf.appendChild(d);
+    });
+  }
+
+  /* ---------------- scrub ---------------- */
+  var BANDS = [
+    { k: "＜30 分钟", v: 62, p: "短视频日均使用 ＜30 分钟的人里，能坚持长文本精读的比例" },
+    { k: "30—60 分钟", v: 43, p: "短视频日均使用 30—60 分钟的人里，能坚持长文本精读的比例" },
+    { k: "1—2 小时", v: 26, p: "短视频日均使用 1—2 小时的人里，能坚持长文本精读的比例" },
+    { k: "＞2 小时", v: 11, p: "短视频日均使用 ＞2 小时的人里，能坚持长文本精读的比例" }
+  ];
+  var rng = $("#scrubRange"), numEl = $("#scrubNum"), capEl = $("#scrubCap"),
+      markEl = $("#trendMark"), ticks = $$(".ticks span");
+
+  // trend geometry: y = 132 - 1.8 * value
+  var yOf = function (v) { return 132 - 1.8 * v; };
+  var xs = [68, 148, 228, 308];
+  var pathEl = $("#trendPath"), dotsG = $("#trendDots");
+  if (pathEl) {
+    var dstr = BANDS.map(function (b, j) {
+      return (j ? "L" : "M") + xs[j] + " " + yOf(b.v).toFixed(1);
+    }).join(" ");
+    pathEl.setAttribute("d", dstr);
+    $$("circle", dotsG).forEach(function (c, j) {
+      c.setAttribute("cx", xs[j]);
+      c.setAttribute("cy", yOf(BANDS[j].v).toFixed(1));
+    });
+    var len = pathEl.getTotalLength ? pathEl.getTotalLength() : 300;
+    pathEl.style.strokeDasharray = len;
+    pathEl.style.strokeDashoffset = 0;
+  }
+
+  function setBand(j) {
+    var b = BANDS[j];
+    numEl.textContent = b.v;
+    capEl.textContent = b.p;
+    ticks.forEach(function (t, k) { t.classList.toggle("on", k === j); });
+    if (markEl) {
+      markEl.setAttribute("cx", xs[j]);
+      markEl.setAttribute("cy", yOf(b.v).toFixed(1));
+    }
+  }
+  if (rng) {
+    rng.addEventListener("input", function () { setBand(+rng.value); });
+    setBand(0);
+  }
+
+  /* ---------------- timeline ---------------- */
+  var TL = [
+    { d: "2024", t: "把“刷多久”变成可以测量的变量",
+      p: "《中国国民心理健康发展报告》分人群短视频时长调研，把使用强度与心理状态放进同一份问卷，按人群分层统计。" },
+    { d: "2026.04", t: "第一次把“读多少”问成了一个数字",
+      p: "中国青年网校园通讯社的全国大学生阅读情况问卷显示：超半数每月读书 1—3 本，超八成主要读电子书。" },
+    { d: "2026.05", t: "深度阅读人群，被单独测量出来",
+      p: "中青校媒“有数青年”调查：超半数受访者期待通过阅读增加知识、升华思想；稳定深度阅读人群占比 20.47%。" },
+    { d: "2026", t: "媒体开始用图表追问“连续阅读”",
+      p: "新京报与中传新闻传播学部《读书周》系列，用问卷与图表讨论手机、短视频对单次连续阅读时长的干扰。" },
+    { d: "现在", t: "问题从“读不读”，变成“读多久、被谁打断”",
+      p: "把四组数据放在同一根轴上，流失就不再是一个感受性的判断，而是一段可以被计量的时间。" }
+  ];
+  var shots = $$(".tl-shot"), nodes = $$(".tl-node"), rail = $("#tlRail");
+  var tlDate = $("#tlDate"), tlTitle = $("#tlTitle"), tlDesc = $("#tlDesc");
+  var tlTxt = $(".tl-txt"), cur = 0;
+
+  function setTL(i, sync) {
+    if (i < 0 || i >= TL.length) return;
+    cur = i;
+    shots.forEach(function (s, k) { s.classList.toggle("on", k === i); });
+    nodes.forEach(function (n, k) { n.classList.toggle("on", k === i); });
+    var d = TL[i];
+    var apply = function () {
+      tlDate.textContent = d.d;
+      tlTitle.textContent = d.t;
+      tlDesc.textContent = d.p;
+      tlTxt.style.opacity = "1";
+      tlTxt.style.transform = "none";
+    };
+    if (RM) { apply(); return; }
+    tlTxt.style.opacity = "0";
+    tlTxt.style.transform = "translateY(6px)";
+    tlTxt.style.transition = "opacity .3s ease, transform .3s ease";
+    setTimeout(apply, 160);
+    if (sync === true && rail) {
+      rail.scrollLeft = i * 92;
+    }
+  }
+  nodes.forEach(function (n, k) {
+    n.addEventListener("click", function () { setTL(k, true); });
+  });
+  if (shots.length) setTL(0);
+  if (rail) {
+    var settle = null;
+    rail.addEventListener("scroll", function () {
+      clearTimeout(settle);
+      settle = setTimeout(function () {
+        var idx = Math.round(rail.scrollLeft / 92);
+        if (idx !== cur && idx >= 0 && idx < TL.length) setTL(idx, false);
+      }, 130);
+    }, { passive: true });
+  }
+
+  /* ---------------- compare slider ---------------- */
+  var cmp = $("#cmp");
+  if (cmp) {
+    var dragging = false;
+    function setP(clientX) {
+      var r = cmp.getBoundingClientRect();
+      var p = ((clientX - r.left) / r.width) * 100;
+      p = Math.max(4, Math.min(96, p));
+      cmp.style.setProperty("--p", p + "%");
+    }
+    function down(e) {
+      dragging = true;
+      cmp.setPointerCapture && e.pointerId != null && cmp.setPointerCapture(e.pointerId);
+      setP(e.clientX);
+    }
+    function move(e) {
+      if (!dragging) return;
+      e.preventDefault();
+      setP(e.clientX);
+    }
+    function up() { dragging = false; }
+    cmp.addEventListener("pointerdown", down);
+    cmp.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", up);
+    cmp.setAttribute("tabindex", "0");
+    cmp.setAttribute("role", "slider");
+    cmp.setAttribute("aria-label", "左右拖动比较原著与短视频解说");
+    cmp.addEventListener("keydown", function (e) {
+      var cur = parseFloat(cmp.style.getPropertyValue("--p")) || 50;
+      if (e.key === "ArrowLeft") { e.preventDefault(); cmp.style.setProperty("--p", Math.max(4, cur - 6) + "%"); }
+      if (e.key === "ArrowRight") { e.preventDefault(); cmp.style.setProperty("--p", Math.min(96, cur + 6) + "%"); }
+    });
+  }
+
+  /* ---------------- quiz ---------------- */
+  $$("[data-quiz]").forEach(function (q) {
+    var ans = $(".quiz-a", q);
+    $$(".opt", q).forEach(function (b) {
+      b.addEventListener("click", function () {
+        $$(".opt", q).forEach(function (o) { o.classList.remove("on"); });
+        b.classList.add("on");
+        ans.textContent = b.dataset.note || "";
+        ans.classList.add("on");
+      });
+    });
+  });
+
+  /* ---------------- reveal ---------------- */
+  var revealEls = $$(".rise, .fig, .bars, .quiz, .sec h2, .sec .lead");
+  if ("IntersectionObserver" in window && !RM) {
+    var io = new IntersectionObserver(function (ents) {
+      ents.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add("in");
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+    revealEls.forEach(function (el) {
+      if (el.classList.contains("fig") || el.classList.contains("bars") || el.classList.contains("quiz")) {
+        io.observe(el);
+      } else {
+        el.classList.add("rise");
+        io.observe(el);
+      }
+    });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add("in"); });
+  }
+
+  /* ---------------- parallax + progress ---------------- */
+  var pxEls = $$("[data-px]");
+  var barEl = $("#bar i");
+  var cover = $("#cover"), hint = $("#enterHint");
+  var raf = null;
+
+  function onScroll() {
+    if (raf) return;
+    raf = requestAnimationFrame(function () {
+      raf = null;
+      var y = window.scrollY || window.pageYOffset;
+      if (!RM) {
+        pxEls.forEach(function (el) {
+          var f = parseFloat(el.dataset.px) || 0.1;
+          el.style.setProperty("--py", (-y * f).toFixed(2) + "px");
+        });
+      }
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      var pr = h > 0 ? Math.min(1, y / h) : 0;
+      if (barEl) barEl.style.transform = "scaleX(" + pr + ")";
+      if (hint && cover) {
+        var inCover = y < cover.offsetHeight * 0.5;
+        hint.style.opacity = inCover ? "1" : "0";
+        hint.style.transition = "opacity .4s ease";
+      }
+    });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+
+  /* ---------------- share ---------------- */
+  var shareBtn = $("#shareBtn");
+  function showToast(msg) {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add("on");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function () { toast.classList.remove("on"); }, 2200);
+  }
+  if (shareBtn) {
+    shareBtn.addEventListener("click", function () {
+      var data = {
+        title: "浅读慎行，深读渐远",
+        text: "短视频时代大学生深度阅读现状的数据观察：90 分钟的滑动，25 分钟的静读。",
+        url: location.href.split("#")[0]
+      };
+      if (navigator.share) {
+        navigator.share(data).catch(function () {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(data.title + " " + data.url).then(function () {
+          showToast("链接已复制，可以粘贴分享了");
+        }).catch(function () { showToast("请长按地址栏复制链接"); });
+      } else {
+        showToast("请长按地址栏复制链接");
+      }
+    });
+  }
+
+  /* ---------------- debug deep-link ---------------- */
+  var v = new URLSearchParams(location.search).get("view") || location.hash.replace("#", "");
+  if (v) {
+    var el = document.getElementById(v);
+    if (el) setTimeout(function () { el.scrollIntoView({ block: "start" }); }, 60);
+  }
+})();
+</script>
+</body>
+</html>
